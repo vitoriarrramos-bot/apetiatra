@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clubvet Design — acervo de artes editáveis pra vets</title>
+<meta name="description" content="O acervo de artes editáveis que tira o vet do improviso: escolha a arte, edite o texto no Canva e poste. 4 estilos visuais, 12 artes novas todo mês.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=open-sauce-one@400,500,600,700,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Give+You+Glory&display=swap">
+
+<style>
+/* ===== PETiatra design tokens ===== */
+:root{
+  --color-wine:#47131c;
+  --color-wine-deep:#2e0c11;
+  --color-pink:#ffd7e7;
+  --color-pink-deep:#f2a6c4;
+  --color-cream:#fef3c4;
+  --color-cream-deep:#f3e6a8;
+  --color-gold:#c9a24b;
+  --color-gold-soft:#e4c887;
+  --color-silver:#c7c9cc;
+  --color-ink-on-cream:#47131c;
+  --color-ink-on-pink:#47131c;
+  --color-ink-on-wine:#fef3c4;
+  --color-ink-muted:#5b5747;
+  --border-hairline-on-light:rgba(71,19,28,.18);
+  --border-hairline-on-wine:rgba(254,243,196,.28);
+  --shadow-color:rgba(46,12,17,.35);
+
+  --font-display:'Open Sauce One','Open Sauce Sans',-apple-system,sans-serif;
+  --font-body:'Open Sauce One','Open Sauce Sans',-apple-system,sans-serif;
+  --font-script:'Give You Glory','Segoe Script',cursive;
+  --tracking-tight:-0.04em;
+  --tracking-normal:-0.01em;
+  --leading-tight:1.0;
+  --leading-snug:1.15;
+  --leading-body:1.5;
+  --text-display-xl:clamp(2.75rem,5vw,5.5rem);
+  --text-display-l:clamp(2.25rem,4vw,3.75rem);
+  --text-display-m:2rem;
+  --text-heading:1.5rem;
+  --text-body-l:1.25rem;
+  --text-body:1.0625rem;
+  --text-small:.875rem;
+  --text-eyebrow:.75rem;
+  --weight-regular:400;
+  --weight-medium:500;
+  --weight-bold:700;
+
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--space-10:128px;
+  --radius-sm:4px;--radius-md:10px;--radius-lg:18px;--radius-pill:999px;
+  --content-max:1120px;
+
+  --shadow-card:0 12px 28px -8px var(--shadow-color),0 2px 6px rgba(46,12,17,.18);
+  --shadow-seal:0 4px 10px rgba(46,12,17,.35);
+  --ease-editorial:cubic-bezier(.22,.61,.36,1);
+  --dur-fast:160ms;
+  --dur-normal:280ms;
+  --gradient-photo-caption:linear-gradient(to top,rgba(46,12,17,.86) 0%,rgba(46,12,17,.55) 32%,rgba(46,12,17,0) 62%);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);-webkit-font-smoothing:antialiased;background:#000;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3{font-family:var(--font-display);}
+
+/* ===== textures (PETiatra design system) ===== */
+.texture-grain{position:relative;isolation:isolate}
+.texture-grain::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjAnIGhlaWdodD0nMTIwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoJTIzbiknLz48L3N2Zz4=");
+  background-size:180px 180px}
+.texture-gingham{background-image:repeating-linear-gradient(0deg,rgba(71,19,28,.06) 0 2px,transparent 2px 24px),repeating-linear-gradient(90deg,rgba(71,19,28,.06) 0 2px,transparent 2px 24px)}
+.bg-wine{background:var(--color-wine) url('assets/img/texture-paper.png') repeat;background-size:240px 240px;background-blend-mode:multiply;color:var(--color-ink-on-wine);}
+.bg-cream{background:var(--color-cream) url('assets/img/texture-paper.png') repeat;background-size:240px 240px;background-blend-mode:multiply;}
+.bg-black{background:#000 url('assets/img/texture-paper.png') repeat;background-size:240px 240px;background-blend-mode:multiply;color:#fff;}
+
+.stamp-edge{position:relative}
+.stamp-edge::before,.stamp-edge::after{content:'';position:absolute;inset:-8px;pointer-events:none;background-repeat:repeat-x,repeat-x;background-size:16px 16px,16px 16px}
+.stamp-edge::before{background-image:radial-gradient(circle at 8px 8px, var(--notch-color,#fff) 7px, transparent 7.5px),radial-gradient(circle at 8px 8px, var(--notch-color,#fff) 7px, transparent 7.5px);background-position:top left,bottom left}
+.stamp-edge::after{background-repeat:repeat-y,repeat-y;background-image:radial-gradient(circle at 8px 8px, var(--notch-color,#fff) 7px, transparent 7.5px),radial-gradient(circle at 8px 8px, var(--notch-color,#fff) 7px, transparent 7.5px);background-position:top left,top right}
+
+.torn-edge{position:relative}
+.torn-edge::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:14px;background:var(--notch-color,#fff);
+  clip-path:polygon(0% 0%,4% 100%,8% 20%,12% 90%,16% 10%,20% 100%,24% 0%,28% 80%,32% 20%,36% 100%,40% 10%,44% 90%,48% 0%,52% 100%,56% 20%,60% 90%,64% 10%,68% 100%,72% 0%,76% 80%,80% 20%,84% 100%,88% 10%,92% 90%,96% 0%,100% 100%,100% 100%,0% 100%)}
+
+/* ===== brand components ===== */
+.badge-gold{background:var(--color-gold);color:var(--color-wine-deep);font-family:var(--font-display);font-size:var(--text-eyebrow);font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:var(--radius-pill);display:inline-block;}
+.heart-divider{flex-shrink:0}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.wax-seal{width:64px;height:64px;border-radius:50% 50% 48% 52%/52% 48% 52% 48%;background:radial-gradient(circle at 32% 28%, var(--color-wine) 0%, var(--color-wine-deep) 70%);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--shadow-seal), inset 0 -4px 8px rgba(0,0,0,.35), inset 0 3px 5px rgba(255,255,255,.08);border:1px solid rgba(0,0,0,.25);}
+.wax-seal span{font-family:var(--font-script);font-size:30px;color:var(--color-cream);line-height:1;transform:translateY(-2px);}
+
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:14.5px;padding:16px 30px;border-radius:var(--radius-pill);transition:transform var(--dur-fast) var(--ease-editorial),box-shadow var(--dur-fast) var(--ease-editorial);}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-seal);}
+.btn-primary{background:var(--color-wine-deep);color:var(--color-cream);}
+.btn-onwine{background:var(--color-cream);color:var(--color-wine-deep);}
+
+/* ===== layout helpers ===== */
+.wrap{max-width:var(--content-max);margin:0 auto;padding:0 32px;}
+.section{padding:88px 0;}
+[data-reveal]{opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease-editorial),transform .7s var(--ease-editorial);}
+[data-reveal].is-visible{opacity:1;transform:translateY(0);}
+
+.hero-grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center;}
+.hero-grid .hero-image{order:0}
+.hero-grid .hero-text{order:1}
+@media (min-width:861px){
+  .hero-grid{grid-template-columns:1fr 1fr;}
+  .hero-grid .hero-text{order:0}
+  .hero-grid .hero-image{order:1}
+}
+
+.style-card{margin-top:56px;background:#fff;border-radius:var(--radius-lg);padding:32px;box-shadow:0 4px 24px -8px #00000018;color:#000;position:relative;}
+.style-card-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;}
+.style-card-head h3{font-size:21px;font-weight:700;}
+.drag-row{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;}
+.drag-row::-webkit-scrollbar{height:6px;}
+.drag-row::-webkit-scrollbar-thumb{background:#e8e2c6;border-radius:4px;}
+.drag-row img{flex:0 0 auto;width:190px;aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:1px solid #e8e2c6;}
+
+.pillars-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:52px;}
+.pillar-card{position:relative;background:#fff;border:1.5px solid #000;border-radius:var(--radius-lg);padding:30px 26px;}
+.pillar-card .icon{font-size:26px;margin-bottom:14px;display:block;}
+.pillar-card h3{font-size:18px;font-weight:700;margin-bottom:10px;}
+.pillar-card p{font-size:14px;line-height:1.6;color:var(--color-ink-muted);white-space:pre-line;}
+
+.diff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:52px;}
+.diff-card{position:relative;background:var(--color-wine-deep);border:1px solid var(--border-hairline-on-wine);border-radius:var(--radius-lg);padding:28px 26px;}
+.diff-card h3{font-size:18px;font-weight:700;margin-bottom:10px;}
+.diff-card p{font-size:14.5px;line-height:1.6;color:rgba(254,243,196,0.75);}
+
+.price-card{position:relative;max-width:340px;margin:8px auto 0;border-radius:var(--radius-lg);padding:40px 36px;text-align:center;color:#000;box-shadow:var(--shadow-card);}
+.price-card .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:16px;justify-content:center;}
+.price-row{display:flex;justify-content:center;align-items:flex-start;gap:6px;flex-wrap:wrap;}
+.price-row .amount{font-family:var(--font-display);font-size:46px;font-weight:700;line-height:1.05;}
+.price-row .amount-note{font-size:14.5px;font-weight:600;text-align:left;line-height:1.2;margin-top:-6px;}
+.price-renew{display:block;font-size:14.5px;font-weight:600;opacity:.7;margin-top:10px;}
+.price-card .btn{margin-top:26px;width:100%;justify-content:center;}
+.price-fine{margin-top:20px;font-size:11px;}
+
+.faq-item{border-bottom:1px solid #e8e2c6;padding:22px 0;}
+.faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;gap:16px;}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary .chev{font-size:20px;color:var(--color-ink-muted);transition:transform var(--dur-normal) var(--ease-editorial);flex-shrink:0;}
+.faq-item[open] summary .chev{transform:rotate(180deg);}
+.faq-item .a{margin-top:14px;font-size:14.5px;line-height:1.65;color:var(--color-ink-muted);max-width:640px;}
+
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:56px;align-items:center;}
+.about-photo{position:relative;border-radius:var(--radius-lg);overflow:hidden;border:1.5px solid #000;}
+.about-photo .wax-seal{position:absolute;top:14px;right:14px;}
+.about-eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--color-ink-muted);margin-bottom:12px;}
+.about-text h2{font-size:clamp(26px,3.2vw,40px);font-weight:700;letter-spacing:-.005em;line-height:1.2;margin:0 0 18px;}
+.about-text p{font-size:15.5px;line-height:1.7;color:var(--color-ink-muted);margin-bottom:16px;}
+
+.section-title{font-family:var(--font-display);font-weight:700;letter-spacing:-.005em;line-height:1.2;text-align:center;max-width:720px;margin:0 auto 18px;font-size:clamp(26px,3.2vw,40px);}
+.section-sub{text-align:center;max-width:620px;margin:0 auto;font-size:16px;line-height:1.6;}
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<section class="bg-wine" style="padding:16px 0 0;">
+  <div style="display:flex;align-items:center;justify-content:center;padding:8px 0 0;">
+    <img src="assets/img/logo-clubvet-design.png" alt="Clubvet Design" style="height:190px;width:auto;">
+  </div>
+  <div class="wrap hero-grid" style="padding-top:0;">
+    <div class="hero-image">
+      <img data-reveal src="assets/img/hero-acervo-mockup.png" alt="Acervo de artes Clubvet Design">
+    </div>
+    <div class="hero-text" style="max-width:600px;">
+      <h1 style="font-size:clamp(34px,4.2vw,52px);line-height:1.1;font-weight:700;letter-spacing:var(--tracking-tight);margin-bottom:22px;text-align:center;">
+        <span style="display:block;font-family:var(--font-script);font-size:1.35em;line-height:1;margin-top:4px;color:var(--color-pink);text-align:center;">artes editavéis</span>
+        <span style="font-size:0.76em;font-family:var(--font-display);">para nunca mais travar na<br>hora de criar um design</span>
+      </h1>
+      <p style="font-size:17px;line-height:1.65;color:rgba(254,243,196,.82);max-width:480px;margin:0 auto 34px;text-align:center;">O Clubvet é o acervo de artes editáveis que te tira do improviso — você escolhe a arte, edita o texto no Canva e posta.<br>Sem precisar aprender sobre design e sem gastar tempo batendo cabeça.</p>
+      <div style="text-align:center;">
+        <a href="https://pay.hub.la/s0XRaAE9TFEn2wE0kyvx" class="btn" style="background:#000;color:var(--color-cream);">quero fazer parte do clubvet</a>
+      </div>
+      <p style="font-size:13px;line-height:1.65;color:rgba(254,243,196,.75);max-width:480px;margin:24px auto 0;text-align:center;">+ 12 novos designs por mês para manter a<br>constância sem repetir o mesmo visual</p>
+    </div>
+  </div>
+  <img data-reveal style="width:100%;display:block;object-fit:cover;max-height:420px;margin-top:56px;" src="assets/img/mosaico-artes.jpg" alt="Mosaico de artes Clubvet Design">
+</section>
+
+<!-- ===================== ESTILOS ===================== -->
+<section class="bg-black section" id="estilos">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#c9c3aa;">
+      <svg class="heart-divider" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-10-9.3C.4 7.7 2.3 4 6 4c2 0 3.6 1.1 6 3.4C14.4 5.1 16 4 18 4c3.7 0 5.6 3.7 4 7.2-2.5 4.7-10 9.3-10 9.3z"/></svg>
+      Escolha o seu estilo
+    </div>
+    <h2 data-reveal class="section-title" style="color:#fff;">4 estilos visuais<br>pra combinar com<br>o seu perfil</h2>
+    <p class="section-sub" style="color:#c9c3aa;">+ um estilo novo todos os meses (ou atualizações dos estilos existentes)</p>
+    <p class="section-sub" style="font-size:12px;margin-top:8px;color:#c9c3aa;">arraste pra ver os exemplos de cada estilo</p>
+
+    <div data-reveal class="style-card texture-grain">
+      <div class="style-card-head"><span class="badge-gold">01</span><h3>Minimalista orgânico</h3></div>
+      <p style="font-size:14px;color:var(--color-ink-muted);margin-bottom:18px;max-width:560px;">Tons neutros, tipografia limpa e composição respirada — pra quem quer transmitir cuidado e sofisticação discreta.</p>
+      <div class="drag-row">
+        <img src="assets/img/estilo-1-1.jpg" alt="Exemplo de arte no estilo minimalista orgânico"><img src="assets/img/estilo-1-2.jpg" alt="Exemplo de arte no estilo minimalista orgânico"><img src="assets/img/estilo-1-3.jpg" alt="Exemplo de arte no estilo minimalista orgânico"><img src="assets/img/estilo-1-4.jpg" alt="Exemplo de arte no estilo minimalista orgânico"><img src="assets/img/estilo-1-5.jpg" alt="Exemplo de arte no estilo minimalista orgânico"><img src="assets/img/estilo-1-6.jpg" alt="Exemplo de arte no estilo minimalista orgânico"><img src="assets/img/estilo-1-7.jpg" alt="Exemplo de arte no estilo minimalista orgânico">
+      </div>
+    </div>
+
+    <div data-reveal class="style-card texture-grain">
+      <div class="style-card-head"><span class="badge-gold">02</span><h3>Vibrante</h3></div>
+      <p style="font-size:14px;color:var(--color-ink-muted);margin-bottom:18px;max-width:560px;">Cores fortes e contraste alto — ideal pra quem quer chamar atenção no feed e transmitir energia.</p>
+      <div class="drag-row">
+        <img src="assets/img/estilo-2-1.jpg" alt="Exemplo de arte no estilo vibrante"><img src="assets/img/estilo-2-2.jpg" alt="Exemplo de arte no estilo vibrante"><img src="assets/img/estilo-2-3.jpg" alt="Exemplo de arte no estilo vibrante"><img src="assets/img/estilo-2-4.jpg" alt="Exemplo de arte no estilo vibrante"><img src="assets/img/estilo-2-5.jpg" alt="Exemplo de arte no estilo vibrante"><img src="assets/img/estilo-2-6.jpg" alt="Exemplo de arte no estilo vibrante"><img src="assets/img/estilo-2-7.jpg" alt="Exemplo de arte no estilo vibrante">
+      </div>
+    </div>
+
+    <div data-reveal class="style-card texture-grain">
+      <div class="style-card-head"><span class="badge-gold">03</span><h3>Editorial</h3></div>
+      <p style="font-size:14px;color:var(--color-ink-muted);margin-bottom:18px;max-width:560px;">Fundo escuro, tipografia forte e moldura tracejada — visual de revista, pra quem quer parecer mais autoral.</p>
+      <div class="drag-row">
+        <img src="assets/img/estilo-3-1.jpg" alt="Exemplo de arte no estilo editorial"><img src="assets/img/estilo-3-2.jpg" alt="Exemplo de arte no estilo editorial"><img src="assets/img/estilo-3-3.jpg" alt="Exemplo de arte no estilo editorial"><img src="assets/img/estilo-3-4.jpg" alt="Exemplo de arte no estilo editorial"><img src="assets/img/estilo-3-5.jpg" alt="Exemplo de arte no estilo editorial"><img src="assets/img/estilo-3-6.jpg" alt="Exemplo de arte no estilo editorial"><img src="assets/img/estilo-3-7.jpg" alt="Exemplo de arte no estilo editorial">
+      </div>
+    </div>
+
+    <div data-reveal class="style-card texture-grain">
+      <div class="style-card-head"><span class="badge-gold">04</span><h3>Elegante</h3></div>
+      <p style="font-size:14px;color:var(--color-ink-muted);margin-bottom:18px;max-width:560px;">Composição clean com tipografia script, pra quem quer um visual mais delicado e atemporal.</p>
+      <div class="drag-row">
+        <img src="assets/img/estilo-4-1.jpg" alt="Exemplo de arte no estilo elegante"><img src="assets/img/estilo-4-2.jpg" alt="Exemplo de arte no estilo elegante"><img src="assets/img/estilo-4-3.jpg" alt="Exemplo de arte no estilo elegante"><img src="assets/img/estilo-4-4.jpg" alt="Exemplo de arte no estilo elegante"><img src="assets/img/estilo-4-5.jpg" alt="Exemplo de arte no estilo elegante"><img src="assets/img/estilo-4-6.jpg" alt="Exemplo de arte no estilo elegante"><img src="assets/img/estilo-4-7.jpg" alt="Exemplo de arte no estilo elegante">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INCLUSO ===================== -->
+<section class="bg-cream section" id="incluso">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--color-ink-muted);">
+      <svg class="heart-divider" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-wine)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-10-9.3C.4 7.7 2.3 4 6 4c2 0 3.6 1.1 6 3.4C14.4 5.1 16 4 18 4c3.7 0 5.6 3.7 4 7.2-2.5 4.7-10 9.3-10 9.3z"/></svg>
+      O que você acessa
+    </div>
+    <h2 data-reveal class="section-title" style="color:var(--color-ink-on-cream);">Tudo pronto pra parar<br>de travar no post</h2>
+    <p class="section-sub" style="color:#000;">Afinal, você já deve ter sentido o peso do plantão e da rotina como Veterinária.<br><br>A ideia aqui não é te colocar numa rotina nova que também te esgota, mas sim resolver a parte que trava você.</p>
+
+    <div class="pillars-grid">
+      <div data-reveal class="pillar-card texture-grain">
+        <span class="icon">🖼️</span>
+        <h3>184 artes editáveis</h3>
+        <p>4 estilos — minimalista orgânico, vibrante, editorial e elegante — cada um com 12 capas + 11 páginas de carrossel, nas versões cães e gatos.</p>
+      </div>
+      <div data-reveal class="pillar-card texture-grain">
+        <span class="icon">🔄</span>
+        <h3>Atualização mensal</h3>
+        <p>Todo mês entram 12 artes novas no acervo. Assinando, você acessa tudo que já existe + as novidades do mês, e continua recebendo as próximas enquanto sua assinatura estiver ativa.</p>
+      </div>
+      <div data-reveal class="pillar-card texture-grain">
+        <span class="icon">🎨</span>
+        <h3>Kit de referência visual</h3>
+        <p>Combinações prontas de paleta de cor e de fonte, pra você aplicar em qualquer arte sem travar na escolha.
++ pasta exclusiva no Pinterest com referências de imagens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DIFERENTE + PREÇO ===================== -->
+<div class="bg-wine">
+  <section class="section" style="padding-bottom:0;" id="diferente">
+    <div class="eyebrow" style="color:var(--color-pink);">
+      <svg class="heart-divider" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-pink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-10-9.3C.4 7.7 2.3 4 6 4c2 0 3.6 1.1 6 3.4C14.4 5.1 16 4 18 4c3.7 0 5.6 3.7 4 7.2-2.5 4.7-10 9.3-10 9.3z"/></svg>
+      <span style="letter-spacing:1.38px;">Vamos nessa?</span>
+    </div>
+    <h2 data-reveal class="section-title" style="color:var(--color-cream);">Pronta pra parar de<br>travar toda vez que<br>precisa postar?</h2>
+    <p class="section-sub" style="color:rgba(254,243,196,.78);margin-bottom:36px;">Entra, escolhe a arte, edita o<br>texto, e o próximo post já pode<br>sair ainda essa hoje.</p>
+
+    <div class="wrap">
+      <div class="diff-grid">
+        <div data-reveal class="diff-card texture-grain">
+          <h3 style="color:var(--color-cream);">De Vet pra Vet</h3>
+          <p>Estilos pensados pro universo da rotina veterinária, indo além do feed "fofinho".</p>
+        </div>
+        <div data-reveal class="diff-card texture-grain">
+          <h3 style="color:var(--color-cream);">Você mantém sua voz</h3>
+          <p>O design vem pronto, mas o texto é seu. Você edita conforme sua realidade, sem soar robótica ou genérica. E sem correr o risco de postar o mesmo conteúdo que a colega.</p>
+        </div>
+        <div data-reveal class="diff-card texture-grain">
+          <h3 style="color:var(--color-cream);">Você é dona do acervo</h3>
+          <p>Não é um template pra preencher uma vez só — a cada mês de assinatura ativa entram 12 novas artes, e as que você já baixou são suas pra sempre.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:88px;" id="preco">
+    <div data-reveal class="price-card stamp-edge texture-grain bg-cream" style="--notch-color:var(--color-wine);">
+      <div class="eyebrow">TUDO ISSO POR</div>
+      <div class="price-row">
+        <span class="amount">R$47</span>
+        <span class="amount-note">no<br>primeiro<br>mês</span>
+      </div>
+      <small class="price-renew">renove por R$27<br>nos meses seguintes</small>
+      <a href="https://pay.hub.la/s0XRaAE9TFEn2wE0kyvx" class="btn" style="background:#000;color:var(--color-cream);">Quero o Clubvet Design</a>
+      <div class="price-fine">acesso imediato · cancele quando quiser</div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== SOBRE ===================== -->
+<section class="bg-cream" style="padding:56px 0;" id="sobre">
+  <div class="wrap about-grid">
+    <div data-reveal class="about-photo">
+      <img src="assets/img/vitoria-ramos.jpg" alt="Vitória Ramos">
+      <div class="wax-seal"><span>V</span></div>
+    </div>
+    <div data-reveal class="about-text">
+      <div class="about-eyebrow">QUEM CRIOU O</div>
+      <h2>clubvet design</h2>
+      <p>Sou veterinária e estrategista de vets. Antes de virar estrategista, fui eu mesma quem precisou traduzir o conhecimento técnico da rotina de plantão em conteúdo que fizesse sentido pro tutor — e foi essa mudança que tirou meu próprio perfil de uma comunicação chata pra uma que engajava de verdade.</p>
+      <p>O Clubvet Design nasceu pra te dar o atalho que eu não tive: o visual pronto, pra você focar na tradução do seu conhecimento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="bg-cream section" style="padding-top:40px;" id="faq">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--color-ink-muted);">
+      <svg class="heart-divider" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-wine)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-10-9.3C.4 7.7 2.3 4 6 4c2 0 3.6 1.1 6 3.4C14.4 5.1 16 4 18 4c3.7 0 5.6 3.7 4 7.2-2.5 4.7-10 9.3-10 9.3z"/></svg>
+      Dúvidas frequentes
+    </div>
+    <h2 data-reveal class="section-title" style="color:var(--color-ink-on-cream);">Perguntas frequentes</h2>
+
+    <div style="max-width:760px;margin:48px auto 0;">
+      <details data-reveal class="faq-item">
+        <summary>Preciso saber usar Canva ou alguma ferramenta de design?<span class="chev">⌄</span></summary>
+        <div class="a">Você precisa do Canva pra editar — mas não precisa saber design. As artes já vêm prontas, você só troca o texto e baixa.</div>
+      </details>
+      <details data-reveal class="faq-item">
+        <summary>Quando e como eu recebo o acesso?<span class="chev">⌄</span></summary>
+        <div class="a">Assim que a compra é confirmada, o acesso é liberado.</div>
+      </details>
+      <details data-reveal class="faq-item">
+        <summary>As artes servem pra qualquer tipo de conteúdo de vet?<span class="chev">⌄</span></summary>
+        <div class="a">Sim — os 4 estilos cobrem desde conteúdo educativo até bastidor de rotina, pra cães e gatos.</div>
+      </details>
+      <details data-reveal class="faq-item">
+        <summary>Recebo artes novas todo mês ou é só o pacote inicial?<span class="chev">⌄</span></summary>
+        <div class="a">Ao entrar você tem acesso a todo o acervo existente + os 12 novos que entram no mês. Basta adicionar no seu Canva e eles são seus pra sempre. Mas todo mês entram 12 artes novas no acervo, que você pode acessar caso não cancele a assinatura.</div>
+      </details>
+      <details data-reveal class="faq-item">
+        <summary>Posso usar pra mais de um perfil?<span class="chev">⌄</span></summary>
+        <div class="a">Sim, o acesso é seu — pode aplicar em quantos perfis fizer sentido pra você.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA FINAL ===================== -->
+<div class="bg-wine">
+  <div class="wrap" style="padding:40px 32px;">
+    <div class="eyebrow" style="color:var(--color-cream);">
+      <svg class="heart-divider" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-pink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-10-9.3C.4 7.7 2.3 4 6 4c2 0 3.6 1.1 6 3.4C14.4 5.1 16 4 18 4c3.7 0 5.6 3.7 4 7.2-2.5 4.7-10 9.3-10 9.3z"/></svg>
+      <span style="color:var(--color-pink);letter-spacing:1.38px;">Entre e comece a postar hoje</span>
+    </div>
+    <h2 data-reveal class="section-title" style="color:var(--color-cream);">De travada no post pra postando toda semana</h2>
+    <p class="section-sub" style="color:rgba(254,243,196,.78);margin-bottom:36px;">Abra o acervo, escolha a arte,<br>edite o texto e poste ainda hoje.</p>
+    <div style="text-align:center;">
+      <a href="https://pay.hub.la/s0XRaAE9TFEn2wE0kyvx" class="btn btn-onwine">quero entrar para o clubvet</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="texture-gingham" style="text-align:center;padding:36px 0;font-size:12px;color:var(--color-ink-muted);background-color:#fff;position:relative;">
+  Clubvet Design — de vet pra vet, sem burnoutar
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('[data-reveal]').forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) {
+      el.classList.add('is-visible');
+    } else {
+      observer.observe(el);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
